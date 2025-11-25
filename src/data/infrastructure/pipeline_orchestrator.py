@@ -1,4 +1,6 @@
 import pandas as pd
+
+from ..core.logger_setup import LoggerSetup
 from ..pipeline.pipeline_context import PipelineContext
 from ..core.processor_chain import DataProcessor
 from ..pipeline.data_loader import DataLoader
@@ -17,6 +19,11 @@ class PipelineOrchestrator:
     
     def __init__(self, config: dict = None):
         self.config = config or {}
+
+        # Initiatilaze logger
+        self.logger_setup = LoggerSetup(
+            log_file=self.config.get('log_file', 'logs/pipeline.log'),
+        )
         self.processor_chain = self._build_processor_chain()
     
     def _build_processor_chain(self) -> DataProcessor:

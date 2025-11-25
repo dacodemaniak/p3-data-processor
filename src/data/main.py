@@ -5,6 +5,7 @@ if __name__ == "__main__":
     config = {
         'input_file': 'data_source/fichier-de-donnees-numeriques-69202f25dea8b267811864.csv',
         'output_file': 'data_source/processed_data.csv',
+        'log_file': 'logs/pipeline.log',
         'anonymization': {
             'strategy': 'hash',
             'explicit_sensitive_columns': []
