@@ -1,0 +1,32 @@
+missingno
+
+# pyenv
+.python-version
+
+# cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.egg-info/
+*.egg
+
+# distribution / packaging
+build/
+dist/
+.eggs/
+parts//
+sdist//
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# virtual environments
+venv/
+ENV/
+env//
+.venv/
+data-vizz
