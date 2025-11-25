@@ -5,7 +5,7 @@ from ..pipeline.data_loader import DataLoader
 from ..pipeline.data_anonymizer import DataAnonymizer
 from ..pipeline.statistical_analyzer import StatisticalAnalyzer
 from ..pipeline.outlier_detector import OutlierDetector
-from ..pipeline.data_cleaner import DataCleanerProcessor
+from ..pipeline.data_cleaner_processor import DataCleanerProcessor
 from ..pipeline.data_normalizer import DataNormalizer
 from ..pipeline.final_analyzer import FinalAnalyzer
 from ..pipeline.data_saver import DataSaver

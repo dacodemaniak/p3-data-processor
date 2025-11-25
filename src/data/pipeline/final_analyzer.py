@@ -2,6 +2,7 @@ import pandas as pd
 from ..core.processor_chain import DataProcessor
 from .statistizer import Statistizer
 from loguru import logger
+import numpy as np
 
 class FinalAnalyzer(DataProcessor):
     """Final analysis and quality assessment"""
