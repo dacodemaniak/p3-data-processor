@@ -1,7 +1,7 @@
-from data.infrastructure.pipeline_orchestrator import PipelineOrchestrator
+# main.py
+from src.data.infrastructure.pipeline_orchestrator import PipelineOrchestrator
 
 if __name__ == "__main__":
-    # Example configuration
     config = {
         'input_file': 'data_source/fichier-de-donnees-numeriques-69202f25dea8b267811864.csv',
         'output_file': 'data_source/processed_data.csv',
@@ -12,10 +12,12 @@ if __name__ == "__main__":
         'cleaning': {
             'missing_values_strategy': 'auto',
             'outlier_removal_method': 'iqr'
+        },
+        'normalization': {
+            'method': 'minmax'
         }
     }
     
-    # Run pipeline
     orchestrator = PipelineOrchestrator(config)
     processed_data = orchestrator.run_pipeline(
         input_file=config['input_file'],

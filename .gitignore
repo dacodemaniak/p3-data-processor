@@ -36,8 +36,9 @@ data-vizz
 
 # Production files
 pipeline_report.json
-visulaizations
-!visulaizations/.gitkeep
+visualizations
+!visualizations/.gitkeep
 logs
 !logs/.gitkeep
 *.log
+*.bak
