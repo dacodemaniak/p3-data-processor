@@ -30,3 +30,14 @@ ENV/
 env//
 .venv/
 data-vizz
+
+# Specifics MacOS
+.DS_Store
+
+# Production files
+pipeline_report.json
+visulaizations
+!visulaizations/.gitkeep
+logs
+!logs/.gitkeep
+*.log

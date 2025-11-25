@@ -1,0 +1,3 @@
+# Core application
+# This module initializes the core components of the application.
+# It sets up configurations, logging, and essential services.
