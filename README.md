@@ -268,3 +268,12 @@ Processing can be replayed using :
 |-------------|-------------|----------|
 | ![Dist](screens/distribution_risque_personnel.png) | ![Corr](screens/correlation_heatmap.png) | ![Missing](screens/missing_values_bar.png) |
 | *Distribution* | *Correlation* | *Missing datas* |
+
+# Release notes
+
+[2025-11-26]
+
+- Add data_relevance_filter processor in chain : filter only non discriminant columns, anonymize identities
+- Save intermediate file
+- Add LOAN_PREDICTION.md file to document what columns must be kept or removed
+- Save updates in log and report
