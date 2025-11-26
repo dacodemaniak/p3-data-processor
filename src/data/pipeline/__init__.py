@@ -60,6 +60,10 @@ from .statistizer import (
     Statistizer,
 )
 
+from .data_relevance_filter import (
+    DataRelevanceFilter,
+)
+
 
 __all__ = [
     "Anonymizer",
@@ -76,4 +80,5 @@ __all__ = [
     "PipelineContext",
     "StatisticalAnalyzer",
     "Statistizer",
+    "DataRelevanceFilter",
 ]

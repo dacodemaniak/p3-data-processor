@@ -1,3 +1,4 @@
+from typing import Dict
 import pandas as pd
 
 from ..core.logger_setup import LoggerSetup
@@ -8,6 +9,7 @@ from ..pipeline.data_anonymizer import DataAnonymizer
 from ..pipeline.statistical_analyzer import StatisticalAnalyzer
 from ..pipeline.outlier_detector import OutlierDetector
 from ..pipeline.data_cleaner_processor import DataCleanerProcessor
+from ..pipeline.data_relevance_filter import DataRelevanceFilter
 from ..pipeline.data_normalizer import DataNormalizer
 from ..pipeline.final_analyzer import FinalAnalyzer
 from ..pipeline.data_saver import DataSaver
@@ -42,6 +44,9 @@ class PipelineOrchestrator:
             missing_strategy=self.config.get('cleaning', {}).get('missing_values_strategy', 'auto'),
             outlier_method=self.config.get('cleaning', {}).get('outlier_removal_method', 'iqr')
         )
+        data_relevance_filter = DataRelevanceFilter(
+            config=self.config.get('relevance_filter', {})
+        )
         data_normalizer = DataNormalizer(
             normalization_method=self.config.get('normalization', {}).get('method', 'minmax')
         )
@@ -53,6 +58,7 @@ class PipelineOrchestrator:
                   .set_next(statistical_analyzer) \
                   .set_next(outlier_detector) \
                   .set_next(data_cleaner) \
+                  .set_next(data_relevance_filter) \
                   .set_next(data_normalizer) \
                   .set_next(final_analyzer) \
                   .set_next(data_saver)
@@ -110,4 +116,18 @@ class PipelineOrchestrator:
             config=self.config
         )
         
-        return self.processor_chain.process(data, context)
+        processed_data = self.processor_chain.process(data, context)
+
+        self._generate_compliance_report(context)
+
+        return processed_data
+    
+    def _generate_compliance_report(self, context: Dict):
+        if 'relevance_filter_report' in context:
+            report = context['relevance_filter_report']
+            logger.info("🔒 COMPLIANCE REPORT:")
+            logger.info(f"   Original columns: {len(report['original_columns'])}")
+            logger.info(f"   Final columns: {len(report['final_columns'])}")
+            logger.info(f"   Data minimization: {len(report['removed_columns'])} columns removed")
+            logger.info(f"   Preserved columns: {report['final_columns']}")
+            logger.info(f"   Anonymization: {report['anonymization_verified']}")
